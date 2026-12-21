@@ -60,16 +60,31 @@ for (const file of await walk(root)) {
   }
 }
 
+const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
+for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const { pathname } = new URL(url);
+  const target = pathname.endsWith('/') ? pathname + 'index.html' : pathname;
+  try { await access(path.join(root, target)); } catch { errors.push(`sitemap.xml: missing ${target}`); }
+}
+
 const priceHtml = await readFile(path.join(root, 'price.html'), 'utf8');
+for (const [, section] of priceHtml.matchAll(/<section class="price-section[^"]*"[^>]*>([\s\S]*?)<\/section>/g)) {
+  const expected = Number(section.match(/class="count">(\d+)/)?.[1]);
+  const count = [...section.matchAll(/class="item-name"/g)].length;
+  if (expected !== count) errors.push(`price.html: section lists ${expected}, found ${count} items`);
+}
 for (const row of priceHtml.matchAll(/<tr><td class="item-name"><a href="([^"]+)">[^<]+<\/a><\/td><td class="(price-(?:available|unavailable|sale))">([\s\S]*?)<\/td><\/tr>/g)) {
   const [, page, status, priceText] = row;
   const html = await readFile(path.join(root, page), 'utf8');
+  const expectedPrice = priceText.match(/\d+/)?.[0];
+  const panel = html.match(/<!-- shop:start -->([\s\S]*?)<!-- shop:end -->/)?.[1] || '';
+  const priceLabel = expectedPrice ? `${expectedPrice}₽` : 'Нетвналичии';
+  if (!panel.replace(/\s/g, '').includes(priceLabel)) errors.push(`${page}: visible price differs from price.html`);
   const scripts = [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   const product = scripts.map((match) => JSON.parse(match[1])).find((data) => data['@type'] === 'Product');
   if (!product?.offers) continue;
   const expectedAvailability = status === 'price-unavailable' ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock';
   if (product.offers.availability !== expectedAvailability) errors.push(`${page}: availability differs from price.html`);
-  const expectedPrice = priceText.match(/\d+/)?.[0];
   if (expectedPrice && String(product.offers.price) !== expectedPrice) errors.push(`${page}: price differs from price.html`);
 }
 

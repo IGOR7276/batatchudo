@@ -68,7 +68,7 @@ function shuffle(arr) {
 
 function renderVarietyCard(v) {
   const imgPath = v.img ? 'img/' + v.img : '';
-  const pageUrl = v.img ? v.img.replace('.webp', '.html') : '';
+  const pageUrl = v.slug ? v.slug + '.html' : v.img ? v.img.replace('.webp', '.html') : '';
   const overlays = [];
   if ((Array.isArray(v.advantages) && v.advantages.includes('Популярный')) || FAVORITES.includes(v.name)) overlays.push('<span class="st-card-overlay-badge popular">Популярный</span>');
   if (v.type === 'Японская коллекция') overlays.push('<span class="st-card-overlay-badge japanese">Японская коллекция</span>');
@@ -94,6 +94,7 @@ function renderVarietyCard(v) {
     + '<div class="st-card-name">' + safeName + '</div>'
     + '<div class="st-card-color"><span class="color-dot ' + esc(getColorClass(v.color)) + '"></span> ' + esc(colorLabel(v.color)) + ' мякоть</div>'
     + quickHtml
+    + '<div class="st-card-price">' + esc(varietyPrice(v.img)) + '</div>'
     + '</div>'
     + '<div class="st-card-footer">'
     + '<a href="' + attr(pageUrl || 'opisanie-sortov-batata.html') + '" class="st-card-detail" style="grid-column:1/-1;">Подробнее</a>'
@@ -105,12 +106,14 @@ function getVarietiesWithImages() {
   return (typeof varieties !== 'undefined' ? varieties : []).filter(v => v.img && v.img.trim());
 }
 
-function renderHomeVarieties() {
+function renderHomeVarieties(randomize = false) {
   const container = document.getElementById('homeVarieties');
   if (!container) return;
-  const available = getVarietiesWithImages();
+  const available = getVarietiesWithImages().filter(v => window.batatStock?.[v.img]);
   if (!available.length) return;
-  const picks = shuffle(available).slice(0, 6);
+  const featured = ['napoleon', 'medovoe-chudo', 'bogatyr', 'yaponskiy', 'kovington', 'okinavskiy'];
+  const rank = v => featured.indexOf(v.img.replace('.webp','')) + 1 || Infinity;
+  const picks = (randomize ? shuffle(available) : available.sort((a,b) => rank(a) - rank(b))).slice(0, 6);
   container.innerHTML = picks.map(renderVarietyCard).join('');
 }
 
@@ -144,12 +147,12 @@ function renderHomePlants() {
   if (!container) return;
   const plants = Array.isArray(window.plantsCatalog) ? window.plantsCatalog.filter(p => p.img && p.img.trim()) : [];
   if (!plants.length) return;
-  const picks = shuffle(plants).slice(0, 6);
+  const picks = shuffle(plants).sort((a,b) => Number(b.slug === 'yakon') - Number(a.slug === 'yakon')).slice(0, 6);
   container.innerHTML = picks.map(renderPlantCard).join('');
 }
 
 function shuffleHomeAll() {
-  renderHomeVarieties();
+  renderHomeVarieties(true);
   renderHomePlants();
 }
 

@@ -14,6 +14,23 @@ function escapeAttr(str) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.shop-links').forEach(links => {
+    const panel = links.closest('.shop-panel');
+    const requested = new URLSearchParams(location.search).get('item');
+    const selected = Array.from(panel.querySelectorAll('input[name="offer"]:enabled')).find(r => r.value === requested);
+    if (selected) selected.checked = true;
+    const updateMessage = () => {
+      const item = panel.querySelector('input:checked')?.value || links.dataset.item;
+      const message = `Здравствуйте! Меня интересует ${item}. Подскажите, пожалуйста, наличие и ближайшую дату отправки.`;
+      for (const link of links.querySelectorAll('a')) {
+        const url = new URL(link.href);
+        url.searchParams.set('text', message);
+        link.href = url.href;
+      }
+    };
+    panel.addEventListener('change', updateMessage);
+    updateMessage();
+  });
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.nav');
   if (toggle && nav) {
@@ -74,6 +91,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+function varietyPrice(img) {
+  const price = window.batatStock?.[img];
+  if (price === false) return 'Нет в наличии';
+  if (!price) return 'Уточнить наличие';
+  return `${price.toLocaleString('ru-RU')} ₽ / клубень`;
+}
 
 function getColorClass(color) {
   const map = {

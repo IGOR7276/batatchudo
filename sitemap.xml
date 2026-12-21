@@ -41,11 +41,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://batatchudo.com/articles/kuring-batata/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://batatchudo.com/dekorativnyy-batat.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -786,32 +781,32 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://batatchudo.com/recepty/zapechennyy-batat-s-krolikom</loc>
+    <loc>https://batatchudo.com/recepty/zapechennyy-batat-s-krolikom/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://batatchudo.com/recepty/lodochki-iz-batata</loc>
+    <loc>https://batatchudo.com/recepty/lodochki-iz-batata/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://batatchudo.com/recepty/farshirovannyy-batat-po-meksikanski</loc>
+    <loc>https://batatchudo.com/recepty/farshirovannyy-batat-po-meksikanski/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://batatchudo.com/recepty/hleb-iz-batata</loc>
+    <loc>https://batatchudo.com/recepty/hleb-iz-batata/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://batatchudo.com/recepty/cukaty-iz-batata</loc>
+    <loc>https://batatchudo.com/recepty/cukaty-iz-batata/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://batatchudo.com/recepty/chipsy-iz-batata</loc>
+    <loc>https://batatchudo.com/recepty/chipsy-iz-batata/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

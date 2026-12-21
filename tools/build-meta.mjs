@@ -32,7 +32,7 @@ const varieties = vm.runInNewContext('varieties', sandbox);
 
 const bySlug = new Map();
 for (const v of varieties) {
-  if (v.img) bySlug.set(v.img.replace(/\.webp$/i, '').toLowerCase(), v);
+  if (v.img) bySlug.set(v.slug || v.img.replace(/\.webp$/i, '').toLowerCase(), v);
 }
 
 const catalog = JSON.parse(await readFile('data/catalog.json', 'utf8'));
@@ -90,7 +90,6 @@ const PLANT_TITLE = {
   chayot: ['Чайот :SUB: — купить саженец, уход', 'Чайот'],
   trihozant: ['Трихозант :SUB: — купить саженец, вкус', 'Трихозант'],
   tladianta: ['Тладианта :SUB: — купить клубни, уход', 'Тладианта'],
-  yakon: ['Якон — купить клубни для посадки, польза', 'Якон'],
   yams: ['Ямс — купить клубни, виды и уход', 'Ямс'],
   kolokaziya: ['Колоказия :SUB: — купить саженец, уход', 'Колоказия'],
   stahis: ['Стахис :SUB: — купить клубни, посадка', 'Стахис'],
@@ -134,6 +133,11 @@ const sub = (s) => (s.match(/\(([^)]+)\)/)?.[1] ? `(${s.match(/\(([^)]+)\)/)[1]}
  * while the old title promised a purchase. Descriptions are written as whole
  * sentences and include availability only when catalog.json confirms it. */
 const PLANT_META = {
+  yakon: {
+    title: 'Якон — купить саженцы: сорта, цены и фото | Batatchudo',
+    desc: 'Саженцы якона с доставкой по России: Белый, Снежный Лотос и новинка — Красный. Цены на сезон 2026–2027, фото урожая, посадка и уход.',
+    alt: 'Красный якон — корнеплоды целиком и в разрезе',
+  },
   dzhinura: {
     title: 'Джинура: фото, польза и выращивание | Batatchudo',
     desc: 'Джинура (Gynura procumbens): фото растения, полезные свойства, посадка и уход в домашних условиях и в саду. Саженцы в наличии.',

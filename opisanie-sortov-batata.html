@@ -13,17 +13,17 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Каталог сортов батата: 150+ видов | Batatchudo.com</title>
-  <meta name="description" content="Все сорта батата в одном каталоге! Более 150 видов с подробными описаниями, фото, характеристиками. Фильтры по цвету мякоти и сроку созревания.">
-  <meta property="og:title" content="Каталог сортов батата: 150+ видов | Batatchudo.com">
+  <title>Сорта батата: фото, описание, цены и наличие | Batatchudo</title>
+  <meta name="description" content="Каталог батата из коллекции Луцан. Сравните сорта по цвету мякоти, вкусу и сроку созревания. Фото, цены на клубни и фильтр по наличию.">
+  <meta property="og:title" content="Сорта батата: фото, описание, цены и наличие | Batatchudo">
   <meta property="og:description" content="Все сорта батата с описаниями и фото. Фильтры по цвету мякоти. Найдите свой идеальный сорт!">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://batatchudo.com/opisanie-sortov-batata.html">
   <meta property="og:site_name" content="Batatchudo">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image:alt" content="Каталог сортов батата: 150+ видов">
+  <meta property="og:image:alt" content="Сорта батата из коллекции Луцан">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Каталог сортов батата: 150+ видов | Batatchudo.com">
+  <meta name="twitter:title" content="Сорта батата: фото, описание, цены и наличие | Batatchudo">
   <meta name="twitter:description" content="Все сорта батата с описаниями и фото. Фильтры по цвету мякоти. Найдите свой идеальный сорт!">
   <meta name="twitter:image" content="https://batatchudo.com/img/batat-assortiment-g1.webp">
   <link rel="canonical" href="https://batatchudo.com/opisanie-sortov-batata.html">
@@ -263,8 +263,18 @@
     }
     @keyframes stToastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
+    #moreFilters { display: none; }
+    .st-quick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
     @media (max-width: 768px) {
-      .st-hero { padding: 88px 0 26px; }
+      .st-hero { padding: 92px 0 30px; }
+      .st-hero .hero-subtitle, .st-hero .st-stats { display: none; }
+      .st-hero .st-search-wrap { margin-top: 12px; }
+      .st-hero::after { display: none; }
+      .st-quick { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin: 4px 0; gap: 6px; }
+      .st-quick .st-pill, #moreFilters { padding: 10px 4px; font-size: .8rem; }
+      #moreFilters { display: block; border: 1px solid #bdd6ca; color: #1a3c2e; background: #e6f4eb; font-family: inherit; font-weight: 700; border-radius: 22px; cursor: pointer; }
+      #stExtraFilters { padding-top: 10px; }
+      .st-pills-wrap:not(.expanded) #stExtraFilters { display: none; }
       .st-hero h1 { font-size: 1.7rem; }
       .st-hero h1 span { font-size: .85rem; }
       .st-stat { min-width: 78px; padding: 6px 10px; }
@@ -370,8 +380,8 @@
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Каталог сортов батата150+ адаптированных сортов для России",
-  "description": "Все сорта батата в одном каталоге! Более 150 видов с подробными описаниями, фото, характеристиками. Фильтры по цвету мякоти и сроку созревания.",
+  "name": "Каталог сортов батата",
+  "description": "Сорта из коллекции Луцан с фото, описаниями и ценами. Фильтры по наличию, цвету мякоти и сроку созревания.",
   "url": "https://batatchudo.com/opisanie-sortov-batata.html",
   "publisher": {
     "@type": "Organization",
@@ -430,7 +440,7 @@
 
 <section class="st-hero">
   <div class="container">
-    <h1>Каталог сортов батата<br><span>150+ адаптированных сортов для России</span></h1>
+    <h1>Каталог сортов батата<br><span id="stSummary">Коллекция Луцан · сезон 2026–2027</span></h1>
     <p class="hero-subtitle">От сверхсладких авторских до декоративных. С фильтрами по вкусу, сроку и неприхотливости.</p>
     <div class="st-search-wrap">
       <span class="st-search-icon">&#128269;</span>
@@ -454,6 +464,13 @@
 
 <div class="st-pills-wrap" id="stPillsWrap">
   <div class="container">
+    <div class="st-quick">
+      <button type="button" class="st-pill" data-stock="1">В наличии</button>
+      <button type="button" class="st-pill" data-term="Ранний">Ранние</button>
+      <button type="button" class="st-pill" data-adv="Для новичков">Для новичков</button>
+      <button type="button" id="moreFilters" aria-expanded="false" aria-controls="stExtraFilters">Все фильтры</button>
+    </div>
+    <div id="stExtraFilters">
     <div class="st-pills-row">
       <button type="button" class="st-pill active" data-filter="all">Все</button>
       <button type="button" class="st-pill" data-color="Оранжевый"><span class="color-dot orange"></span> Оранжевые</button>
@@ -470,7 +487,6 @@
     <div class="st-pills-row">
       <div class="st-filter-group">
         <span class="st-filter-label">Срок:</span>
-        <button type="button" class="st-pill" data-term="Ранний">🚀 Ранние</button>
         <button type="button" class="st-pill" data-term="Средний">📊 Средние</button>
         <button type="button" class="st-pill" data-term="Поздний">⏰ Поздние</button>
       </div>
@@ -482,7 +498,6 @@
       <div class="st-filter-group">
         <button type="button" class="st-pill" data-adv="Для сыроедения">🥗 Для сыроедения</button>
         <button type="button" class="st-pill" data-adv="Новинка">🆕 Новинки</button>
-        <button type="button" class="st-pill" data-adv="Для новичков" style="position:absolute;padding:0;margin:0;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;" tabindex="-1" aria-hidden="true">Для новичков</button>
       </div>
       <button type="button" class="st-pill st-clear" id="stClearFilters">✕ Сбросить</button>
     </div>
@@ -493,6 +508,7 @@
         <button class="st-sort-btn" data-sort="sweetness" data-default-dir="desc" type="button">Сладость: больше</button>
         <button class="st-sort-btn" data-sort="term" data-default-dir="asc" type="button">Созревание: раньше</button>
       </div>
+    </div>
     </div>
   </div>
 </div>
@@ -568,6 +584,7 @@
 </footer>
 
 <script src="js/data.js"></script>
+<script src="js/stock.js"></script>
 <script src="js/catalog-meta.js"></script>
 <script src="js/img-variants.js"></script>
 <script src="js/app.js"></script>
@@ -750,7 +767,7 @@ function renderVarieties(list) {
   }
   container.innerHTML = list.map(v => {
     const imgPath = v.img ? 'img/' + v.img : '';
-    const pageUrl = v.img ? v.img.replace('.webp', '.html') : '';
+    const pageUrl = v.slug ? v.slug + '.html' : v.img ? v.img.replace('.webp', '.html') : '';
     const overlays = [];
     if ((Array.isArray(v.advantages) && v.advantages.includes('Популярный')) || FAVORITES.includes(v.name)) overlays.push('<span class="st-card-overlay-badge popular">Популярный</span>');
     if (v.type === 'Японская коллекция') overlays.push('<span class="st-card-overlay-badge japanese">Японская коллекция</span>');
@@ -773,6 +790,7 @@ function renderVarieties(list) {
         <div class="st-card-name">${escapeHTML(v.name)}</div>
         <div class="st-card-color"><span class="color-dot ${escapeAttr(getColorClass(v.color))}"></span> ${escapeHTML(colorLabel(v.color))} мякоть</div>
         ${quickChips.length ? '<div class="st-card-quick">' + quickChips.map(text => '<span class="st-card-quick-chip">' + escapeHTML(text) + '</span>').join('') + '</div>' : ''}
+        <div class="st-card-price">${escapeHTML(varietyPrice(v.img))}</div>
       </div>
       <div class="st-card-footer">
         <button type="button" class="st-card-compare ${isInCompare ? 'in-compare' : ''}" onclick="toggleCompare(this, ${vid})">В сравнение</button>
@@ -920,11 +938,6 @@ function renderTable(list) {
   const count = document.getElementById('stCount');
   const oldWrap = document.getElementById('stTableWrap');
   if (oldWrap) oldWrap.remove();
-  if (!list.length) {
-    container.innerHTML = '<div class="st-empty"><div class="st-empty-icon">🔍</div><div>Ничего не найдено</div><div class="st-empty-hint">Попробуйте сбросить часть фильтров</div></div>';
-    if (count) count.textContent = '0 сортов';
-    return;
-  }
   const wrap = document.createElement('div');
   wrap.id = 'stTableWrap';
   wrap.className = 'st-table-wrap';
@@ -948,7 +961,7 @@ function renderTable(list) {
   });
   html += '</tr></thead><tbody>';
   list.forEach((v, i) => {
-    const pageUrl = v.img ? v.img.replace('.webp', '.html') : '';
+    const pageUrl = v.slug ? v.slug + '.html' : v.img ? v.img.replace('.webp', '.html') : '';
     const beginner = Boolean(v.catalogMeta && v.catalogMeta.beginner);
     const patented = v.patent === true;
     const rawfood = Boolean(v.catalogMeta && v.catalogMeta.raw);
@@ -956,7 +969,7 @@ function renderTable(list) {
     const other = getOtherText(v);
     html += `<tr>
       <td>${i + 1}</td>
-      <td class="td-name"><a href="${escapeAttr(pageUrl)}" class="td-link">${escapeHTML(v.name)}</a></td>
+      <td class="td-name"><a href="${escapeAttr(pageUrl)}" class="td-link" ${!pageUrl ? `onclick="openModal(${Number(v.id)}); return false;"` : ''}>${escapeHTML(v.name)}</a><br>${escapeHTML(varietyPrice(v.img))}</td>
       <td><span class="color-dot ${escapeAttr(getColorClass(v.color))}"></span>${escapeHTML(v.color)}</td>
       <td>${escapeHTML(v.term || '—')}</td>
       <td>${escapeHTML(v.type || 'Столовый')}</td>
@@ -968,6 +981,7 @@ function renderTable(list) {
       <td class="td-other">${escapeHTML(other || '—')}</td>
     </tr>`;
   });
+  if (!list.length) html += `<tr><td colspan="${columns.length}">Ничего не найдено. Попробуйте сбросить часть фильтров.</td></tr>`;
   html += '</tbody></table>';
   wrap.innerHTML = html;
   container.parentNode.insertBefore(wrap, container.nextSibling);
@@ -1018,6 +1032,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const collections = document.querySelectorAll('.st-collection');
   const viewBtns = document.querySelectorAll('.st-view-btn');
   const pillsWrap = document.querySelector('.st-pills-wrap');
+  const stockPill = pillsWrap.querySelector('[data-stock]');
+  const more = document.getElementById('moreFilters');
+  more.addEventListener('click', () => {
+    const expanded = pillsWrap.classList.toggle('expanded');
+    more.setAttribute('aria-expanded', String(expanded));
+    more.textContent = expanded ? 'Свернуть' : 'Все фильтры';
+  });
   const clearBtn = document.getElementById('stClearFilters');
   const sortButtons = document.querySelectorAll('.st-sort-btn');
 
@@ -1176,6 +1197,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function filter() {
     const q = searchInput.value.toLowerCase().trim();
     let items = varieties;
+    const stocked = stockPill.classList.contains('active');
+    if (stocked) items = items.filter(v => window.batatStock?.[v.img]);
+    pills.forEach(p => {
+      if (p !== clearBtn) p.setAttribute('aria-pressed', String(p.classList.contains('active')));
+    });
 
     if (activeCollection !== 'all') {
       const fn = COLLECTIONS[activeCollection];
@@ -1194,6 +1220,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     items = applySort(items);
     filteredList = items;
+    const availableCount = items.filter(v => window.batatStock?.[v.img]).length;
+    document.getElementById('stSummary').textContent = `Показано: ${items.length} из ${varieties.length} · в наличии: ${availableCount}`;
 
     if (currentView === 'table') {
       renderTable(items);
@@ -1224,6 +1252,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function buildQueryString() {
     const st = collectActiveState();
     const params = new URLSearchParams();
+    if (stockPill.classList.contains('active')) params.set('stock','1');
     st.colors.forEach(c => { if (COLOR_PARAM_REVERSE[c]) params.append('color', COLOR_PARAM_REVERSE[c]); });
     st.terms.forEach(t => { if (TERM_PARAM_REVERSE[t]) params.append('term', TERM_PARAM_REVERSE[t]); });
     st.types.forEach(t => { if (TYPE_PARAM_REVERSE[t]) params.append('type', TYPE_PARAM_REVERSE[t]); });
@@ -1256,11 +1285,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function applyStateFromUrl() {
     const params = new URLSearchParams(location.search);
-    if (![...params.keys()].some(k => ['color','term','type','adv','cat','collection','q'].includes(k))) return false;
+    if (![...params.keys()].some(k => ['stock','color','term','type','adv','cat','collection','q'].includes(k))) return false;
 
     pills.forEach(p => p.classList.remove('active'));
 
     const activate = (selector) => { const el = document.querySelector(selector); if (el) el.classList.add('active'); };
+    if (params.get('stock') === '1') stockPill.classList.add('active');
 
     params.getAll('color').forEach(v => { const label = COLOR_PARAM_MAP[v]; if (label) activate('.st-pill[data-color="' + label + '"]'); });
     params.getAll('term').forEach(v => { const label = TERM_PARAM_MAP[v]; if (label) activate('.st-pill[data-term="' + label + '"]'); });

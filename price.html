@@ -13,8 +13,8 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Прайс-лист на клубни батата и саженцы | Batatchudo.com</title>
-  <meta name="description" content="Актуальные цены на посадочный материал батата и экзотических растений. Клубни, черенки, семена. Доставка по всей России.">
+  <title>Прайс 2026–2027: батат, саженцы и семена | Batatchudo</title>
+  <meta name="description" content="Цены на сезон 2026–2027: клубни батата, саженцы якона, семена и редкие растения. Поиск по названию, наличие и сроки отправки по России.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
   <meta property="og:image:width" content="640">
   <meta property="og:image:height" content="640">
   <meta property="og:image:type" content="image/webp">
-  <meta property="og:title" content="Прайс-лист на клубни батата и саженцы | Batatchudo.com">
+  <meta property="og:title" content="Прайс 2026–2027: батат, саженцы и семена | Batatchudo">
   <meta property="og:description" content="Актуальные цены на клубни батата и саженцы экзотических растений. Доставка по всей России.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://batatchudo.com/price.html">
@@ -32,18 +32,20 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:image:alt" content="Прайс-лист на клубни батата и саженцы">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Прайс-лист на клубни батата и саженцы | Batatchudo.com">
+  <meta name="twitter:title" content="Прайс 2026–2027: батат, саженцы и семена | Batatchudo">
   <meta name="twitter:description" content="Актуальные цены на клубни батата и саженцы экзотических растений. Доставка по всей России.">
   <meta name="twitter:image" content="https://batatchudo.com/img/batat-assortiment-g1.webp">
   <style>
     .price-hero {
       background: linear-gradient(135deg, var(--green-900) 0%, var(--green-700) 50%, var(--green-500) 100%);
       color: white;
-      padding: 180px 0 80px;
+      padding: calc(var(--price-offset, 170px) + 16px) 0 40px;
       text-align: center;
     }
     .price-hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 12px; }
     .price-hero p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+    .price-new { display: inline-flex; align-items: center; gap: 12px; color: #fff; margin-top: 20px; font-size: .95rem; font-weight: 650; text-underline-offset: 4px; }
+    .price-new img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
     .price-hero .season-badge {
       display: inline-block;
       background: rgba(255,255,255,0.15);
@@ -202,7 +204,10 @@
       background: var(--green-500);
     }
 
-    .price-section { margin-bottom: 56px; }
+    .price-section { margin-bottom: 56px; scroll-margin-top: 170px; }
+    .price-filtered .price-hero, .price-filtered .price-info { display: none; }
+    .price-filtered main { padding-top: var(--price-offset, 170px); }
+    .price-filtered .price-section { margin-bottom: 24px; }
     .price-section-header {
       display: flex;
       align-items: center;
@@ -355,7 +360,11 @@
         font-size: 0.8rem; 
       }
       .price-table tbody td { padding: 12px 10px; font-size: 0.85rem; }
-      .price-table .price-sale { gap: 6px; }
+      .price-table .item-name { overflow-wrap: anywhere; }
+      .price-table .price-sale { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+      .price-table tbody .price-unavailable { white-space: normal; }
+      .price-section-header .count { flex: none; }
+      .price-table thead th { padding: 10px; }
       .price-table .price-sale .sale-badge { font-size: 0.62rem; padding: 3px 5px; }
       .price-section-header h2 { font-size: 1.2rem; }
       .container[style*="padding-top"] { padding-top: 40px !important; }
@@ -365,7 +374,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Прайс-лист",
+  "name": "Прайс-лист на сезон 2026–2027",
   "description": "Актуальные цены на посадочный материал батата и экзотических растений. Клубни, черенки, семена. Доставка по всей России.",
   "url": "https://batatchudo.com/price.html",
   "publisher": {
@@ -425,9 +434,10 @@
 
 <section class="price-hero">
   <div class="container">
-    <div class="season-badge">Сезон 2025-2026</div>
+    <div class="season-badge">Цены на сезон 2026–2027</div>
     <h1>Прайс-лист</h1>
-    <p>Полный каталог растений, семян и сортов батата с актуальными ценами. Цены указаны за 1 клубень или упаковку семян.</p>
+    <p>Цены указаны за один клубень, саженец или указанную в строке фасовку. Наличие и сроки отправки уточняйте при заказе.</p>
+    <a class="price-new" href="yakon.html?item=Якон%20Красный"><img src="img/yakon-red-480w.webp" width="52" height="52" alt="">Новинка сезона — Якон Красный →</a>
   </div>
 </section>
 
@@ -442,7 +452,7 @@
       <div class="price-nav-links">
         <a href="#batat">Батат</a>
         <a href="#decor">Декоративный батат</a>
-        <a href="#semena">Семена</a>
+        <a href="#semena">Семена и клубни</a>
         <a href="#sazhentsy">Саженцы</a>
         <a href="#kolokazii">Колоказии</a>
         <a href="#chufa">Чуфа</a>
@@ -451,7 +461,7 @@
   </div>
 </nav>
 
-<div class="container" style="padding-top: 40px;">
+<div class="container price-info" style="padding-top: 28px;">
   <div class="price-note">
     <h3>Важная информация</h3>
     <ul>
@@ -471,7 +481,7 @@
 
   <section class="price-section novelty">
     <div class="price-section-header">
-      <h2>Новинки сезона</h2>
+      <h2>Новые сорта батата</h2>
       <span class="count">2 позиции</span>
     </div>
     <table class="price-table">
@@ -505,7 +515,7 @@
         <tr><td class="item-name"><a href="blik-2.html">БЛИК 2</a></td><td class="price-unavailable">Нет в наличии</td></tr>
         <tr><td class="item-name"><a href="bogatyr.html">Богатырь</a></td><td class="price-available">950 руб</td></tr>
         <tr><td class="item-name"><a href="bonita.html">Бонита</a></td><td class="price-unavailable">Нет в наличии</td></tr>
-        <tr><td class="item-name"><a href="boregard.html">Борегард</a></td><td class="price-available">900 руб</td></tr>
+        <tr><td class="item-name"><a href="boregard.html">Борегард</a></td><td class="price-unavailable">Нет в наличии</td></tr>
         <tr><td class="item-name">Буратино</td><td class="price-available">400 руб</td></tr>
         <tr><td class="item-name"><a href="burgundi.html">Бургунди</a></td><td class="price-available">400 руб</td></tr>
         <tr><td class="item-name"><a href="vardaman.html">Вардаман</a></td><td class="price-unavailable">Нет в наличии</td></tr>
@@ -595,20 +605,21 @@
 
   <section class="price-section" id="semena">
     <div class="price-section-header">
-      <h2>Семена растений</h2>
-      <span class="count">29 позиций</span>
+      <h2>Семена, клубни и корневища</h2>
+      <span class="count">31 позиция</span>
     </div>
     <table class="price-table">
       <thead><tr><th>Наименование</th><th>Цена</th></tr></thead>
       <tbody>
         <tr><td class="item-name"><a href="anguriya-siriyskaya.html">Ангурия Сирийская (10 шт)</a></td><td class="price-available">150 руб</td></tr>
         <tr><td class="item-name"><a href="bamiya.html">Бамия (10 шт)</a></td><td class="price-available">150 руб</td></tr>
-        <tr><td class="item-name">Вигна кустовая фасоль (10 шт)</td><td class="price-available">150 руб</td></tr>
-        <tr><td class="item-name"><a href="vodnyy-kashtan.html">Водный каштан (1 шт)</a></td><td class="price-available">650 руб</td></tr>
+        <tr><td class="item-name"><a href="vigna-kustovaya.html">Вигна кустовая фасоль (10 шт)</a></td><td class="price-available">150 руб</td></tr>
+        <tr><td class="item-name"><a href="vodnyy-kashtan.html">Водный каштан (1 шт.)</a></td><td class="price-available">750 руб</td></tr>
         <tr><td class="item-name"><a href="dzhikama.html">Джикама, ямсовая фасоль (1 шт)</a></td><td class="price-available">100 руб</td></tr>
         <tr><td class="item-name"><a href="ayote.html">Зеленая тыква Айоте (3 шт)</a></td><td class="price-available">750 руб</td></tr>
         <tr><td class="item-name"><a href="kislica.html">Кислица (1 шт)</a></td><td class="price-available">750 руб</td></tr>
-        <tr><td class="item-name">Клитория (10 шт)</td><td class="price-available">650 руб</td></tr>
+        <tr><td class="item-name">Клитория (10 шт.)</td><td class="price-available">300 руб</td></tr>
+        <tr><td class="item-name">Куркума (100 г)</td><td class="price-available">1000 руб</td></tr>
         <tr><td class="item-name">Лагенария Буше (10 шт)</td><td class="price-available">150 руб</td></tr>
         <tr><td class="item-name">Люффа остроребристая (10 шт)</td><td class="price-available">250 руб</td></tr>
         <tr><td class="item-name">Малабарский шпинат, Базелла (10 шт)</td><td class="price-available">150 руб</td></tr>
@@ -617,7 +628,7 @@
         <tr><td class="item-name">Мимоза стыдливая (10 шт)</td><td class="price-available">150 руб</td></tr>
         <tr><td class="item-name"><a href="naranhilla.html">Наранхилла (Луло) (10 шт)</a></td><td class="price-available">200 руб</td></tr>
         <tr><td class="item-name">Просвирник (10 шт)</td><td class="price-available">150 руб</td></tr>
-        <tr><td class="item-name">Сахарный тростник (15 шт)</td><td class="price-available">150 руб</td></tr>
+        <tr><td class="item-name"><a href="saharnyy-trostnik.html">Сахарный тростник (15 шт)</a></td><td class="price-available">150 руб</td></tr>
         <tr><td class="item-name"><a href="sikana.html">Сикана (Кассабанана) (10 шт)</a></td><td class="price-available">750 руб</td></tr>
         <tr><td class="item-name"><a href="spilantes.html">Спилантес Пикабу (порция)</a></td><td class="price-available">150 руб</td></tr>
         <tr><td class="item-name">Томарило зимостойкий (5 шт)</td><td class="price-available">150 руб</td></tr>
@@ -626,10 +637,11 @@
         <tr><td class="item-name"><a href="trihozant.html">Трихозант (10 шт)</a></td><td class="price-available">150 руб</td></tr>
         <tr><td class="item-name"><a href="beninkaza-voskovaya-tykva.html">Тыква Бенинказа (10 шт)</a></td><td class="price-available">150 руб</td></tr>
         <tr><td class="item-name">Физалис Перуанский (10 шт)</td><td class="price-available">150 руб</td></tr>
-        <tr><td class="item-name"><a href="ciklantera.html">Циклантера (10 шт)</a></td><td class="price-unavailable">Нет в наличии</td></tr>
+        <tr><td class="item-name"><a href="ciklantera.html">Циклантера (5 шт.)</a></td><td class="price-available">150 руб</td></tr>
         <tr><td class="item-name"><a href="yavanskiy-redis.html">Яванский редис стручковый (15 шт)</a></td><td class="price-available">150 руб</td></tr>
-        <tr><td class="item-name"><a href="yams.html">Ямс китайский верх. клубеньки (1 шт)</a></td><td class="price-unavailable">Нет в наличии</td></tr>
-        <tr><td class="item-name">Ямс Бульбифера верх. клуб. (1 шт)</td><td class="price-unavailable">Нет в наличии</td></tr>
+        <tr><td class="item-name"><a href="yams.html">Ямс, воздушные клубеньки (10 шт.)</a></td><td class="price-available">250 руб</td></tr>
+        <tr><td class="item-name"><a href="yams.html">Ямс Бульбифера, воздушные клубеньки (1 шт.)</a></td><td class="price-available">750 руб</td></tr>
+        <tr><td class="item-name"><a href="yams.html">Ямс Алата, клубень (50 г)</a></td><td class="price-available">2000 руб</td></tr>
       </tbody>
     </table>
   </section>
@@ -637,15 +649,15 @@
   <section class="price-section" id="sazhentsy">
     <div class="price-section-header">
       <h2>Саженцы</h2>
-      <span class="count">22 позиции</span>
+      <span class="count">20 позиций</span>
     </div>
     <table class="price-table">
       <thead><tr><th>Наименование</th><th>Цена</th></tr></thead>
       <tbody>
         <tr><td class="item-name"><a href="bazilik-kiprskiy.html">Базилик Кипрский</a></td><td class="price-available">500 руб</td></tr>
         <tr><td class="item-name">Базилик Магик Азуре</td><td class="price-available">500 руб</td></tr>
-        <tr><td class="item-name">Банан Карликовый</td><td class="price-available">от 500 руб</td></tr>
-        <tr><td class="item-name">Бругмансия три юбочки</td><td class="price-available">1900 руб</td></tr>
+        <tr><td class="item-name"><a href="banany.html">Банан карликовый</a></td><td class="price-available">1500 руб</td></tr>
+        <tr><td class="item-name"><a href="banany.html">Бархатный розовый банан</a></td><td class="price-available">2500 руб</td></tr>
         <tr><td class="item-name">Гинностема</td><td class="price-available">650 руб</td></tr>
         <tr><td class="item-name">Готу кола</td><td class="price-available">650 руб</td></tr>
         <tr><td class="item-name"><a href="dzhinura.html">Джинура</a></td><td class="price-available">500 руб</td></tr>
@@ -653,17 +665,15 @@
         <tr><td class="item-name">Кислый гибискус</td><td class="price-available">750 руб</td></tr>
         <tr><td class="item-name">Кирказон</td><td class="price-available">2500 руб</td></tr>
         <tr><td class="item-name">Кока Кола полынь</td><td class="price-available">650 руб</td></tr>
-        <tr><td class="item-name">Кофе</td><td class="price-available">2500 руб</td></tr>
         <tr><td class="item-name">Кубинский Тростник</td><td class="price-available">1900 руб</td></tr>
+        <tr><td class="item-name">Куркума, саженец</td><td class="price-available">550 руб</td></tr>
         <tr><td class="item-name"><a href="lippiya.html">Липпия Сладкая</a></td><td class="price-available">500 руб</td></tr>
         <tr><td class="item-name"><a href="lemongrass.html">Лемонграсс</a></td><td class="price-available">500 руб</td></tr>
-        <tr><td class="item-name">Маниок</td><td class="price-available">2000 руб</td></tr>
-        <tr><td class="item-name">Суринамская вишня</td><td class="price-available">2500 руб</td></tr>
+        <tr><td class="item-name"><a href="maniok.html">Маниок</a></td><td class="price-available">2000 руб</td></tr>
         <tr><td class="item-name">Цитрон Рука Будды</td><td class="price-available">2000 руб</td></tr>
-        <tr><td class="item-name">Чайот</td><td class="price-available">от 500 руб</td></tr>
-        <tr><td class="item-name"><a href="yakon.html">Якон белый</a></td><td class="price-unavailable">Нет в наличии</td></tr>
-        <tr><td class="item-name">Якон Снежный Лотос</td><td class="price-available">1000 руб</td></tr>
-        <tr><td class="item-name">Ямс Алата</td><td class="price-available">3000 руб</td></tr>
+        <tr><td class="item-name"><a href="yakon.html">Якон Белый</a></td><td class="price-available">700 руб</td></tr>
+        <tr><td class="item-name"><a href="yakon.html">Якон Снежный Лотос</a></td><td class="price-available">1000 руб</td></tr>
+        <tr><td class="item-name"><a href="yakon.html">Якон Красный</a></td><td class="price-available">2500 руб</td></tr>
       </tbody>
     </table>
   </section>
@@ -762,6 +772,10 @@
       const targetSection = document.getElementById(targetId);
 
       if (targetSection) {
+        if (priceSearch.value) {
+          priceSearch.value = '';
+          filterPrice();
+        }
         const navHeight = priceNav.offsetHeight + 72; // nav + header
         const targetPosition = targetSection.offsetTop - navHeight - 20;
 
@@ -813,8 +827,20 @@
     if (badge) badge.dataset.original = badge.textContent;
   });
 
+  // Several rows can lead to one page. Keep the chosen variety in the order form.
+  const itemLinks = Array.from(document.querySelectorAll('.item-name a'));
+  const destinations = new Map();
+  for (const link of itemLinks) destinations.set(link.href, (destinations.get(link.href) || 0) + 1);
+  for (const link of itemLinks) {
+    if (destinations.get(link.href) < 2) continue;
+    const url = new URL(link.href);
+    url.searchParams.set('item', link.textContent.trim());
+    link.href = url.href;
+  }
+
   function filterPrice() {
     const query = priceSearch.value.trim().toLowerCase();
+    document.body.classList.toggle('price-filtered', Boolean(query));
     let totalVisible = 0;
 
     sections.forEach(section => {
@@ -838,6 +864,7 @@
     });
 
     noResults.hidden = !(query && totalVisible === 0);
+    window.scrollTo({top: 0, behavior: 'instant'});
   }
 
   priceSearch.addEventListener('input', filterPrice);
@@ -861,6 +888,14 @@
     priceNav.classList.remove('open');
     priceNavToggle.setAttribute('aria-expanded', 'false');
     priceNavToggle.setAttribute('aria-label', 'Развернуть');
+  }
+  new ResizeObserver(() => {
+    document.body.style.setProperty('--price-offset', `${priceNav.offsetHeight + 92}px`);
+  }).observe(priceNav);
+  const initialQuery = new URLSearchParams(location.search).get('q');
+  if (initialQuery) {
+    priceSearch.value = initialQuery;
+    filterPrice();
   }
 </script>
 </body>

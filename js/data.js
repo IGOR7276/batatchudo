@@ -166,7 +166,7 @@ const varieties = [
     storage: "Средняя",
     tasteProfile: "Очень сладкий, насыщенный вкус",
     img: "boregard.webp",
-    price: "700 руб",
+    price: "Нет в наличии",
     advantages: ["Для сыроедения", "Популярный"],
     patent: false
   },
@@ -621,8 +621,7 @@ const varieties = [
     productivity: "Средняя",
     storage: "Средняя",
     tasteProfile: "Умеренно сладкий, мягкий вкус",
-    img: "porto-amarello.webp",
-    price: "500 руб",
+    price: "—",
     advantages: ["Архивный"],
     patent: false
   },
@@ -639,8 +638,7 @@ const varieties = [
     productivity: "Средняя",
     storage: "Средняя",
     tasteProfile: "Умеренно сладкий, мягкий вкус",
-    img: "portu-baterraba.webp",
-    price: "400 руб",
+    price: "—",
     advantages: ["Архивный"],
     patent: false
   },
@@ -1932,6 +1930,8 @@ const varieties = [
   {
     id: 306,
     name: "Эрато пурпурный",
+    slug: "erato-purpurnyy",
+    img: "erato-purpurnyy-g1.webp",
     color: "Фиолетовый",
     category: "food",
     type: "Японская коллекция",

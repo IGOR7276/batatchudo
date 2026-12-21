@@ -10,12 +10,18 @@
  */
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { updateShop } from './shop.mjs';
 
 const root = process.cwd();
 const catalog = JSON.parse(await readFile(path.join(root, 'data', 'catalog.json'), 'utf8'));
 
+const season = (await readFile('price.html', 'utf8')).match(/class="season-badge">[^<]*?(\d{4}[–-]\d{4})/)[1];
 const bySlug = new Map();
-for (const p of catalog.products) if (p.slug) bySlug.set(p.slug, p);
+for (const p of catalog.products) {
+  if (!p.slug || p.available == null) continue;
+  if (!bySlug.has(p.slug)) bySlug.set(p.slug, []);
+  bySlug.get(p.slug).push(p);
+}
 
 const AVAIL = {
   true: 'https://schema.org/InStock',
@@ -55,17 +61,21 @@ let updated = 0;
 const report = [];
 
 for (const file of files) {
-  const product = bySlug.get(file.replace(/\.html$/, ''));
+  const slug = file.replace(/\.html$/, '');
+  const rows = bySlug.get(slug) || [];
+  // Never apply the last variant's price to an entire multi-product page.
+  const product = rows.length === 1 ? rows[0] : null;
   let html = await readFile(path.join(root, file), 'utf8');
-  let changed = false;
 
-  const next = html.replace(scriptRe, (full, open, body, close) => {
+  const withShop = updateShop(html, slug, rows, season);
+  const next = withShop.replace(scriptRe, (full, open, body, close) => {
     let data;
     try { data = JSON.parse(body); } catch { return full; }
     if (data['@type'] !== 'Product') return full;
 
     const before = JSON.stringify(data);
-    data.category = CATEGORY;
+    const exotic = rows.some(row => ['semena', 'sazhentsy'].includes(row.section));
+    data.category = exotic ? [CATEGORY[0], 'Саженцы и семена экзотических растений'] : CATEGORY;
     if (data.offers) {
       data.offers.itemCondition = 'https://schema.org/NewCondition';
       data.offers.hasMerchantReturnPolicy = RETURN_POLICY;
@@ -76,12 +86,14 @@ for (const file of files) {
       }
       if (data.offers.price == null || data.offers.price === '') delete data.offers;
     }
-    if (JSON.stringify(data) !== before) changed = true;
-    return open + '\n' + JSON.stringify(data, null, 2) + '\n  ' + close;
+    if (JSON.stringify(data) === before) return full;
+    const json = JSON.stringify(data, null, 2);
+    return open + '\n' + (exotic ? json.replace(/^/gm, '  ') : json) + '\n  ' + close;
   });
 
-  if (changed) {
-    await writeFile(path.join(root, file), next, 'utf8');
+  const output = html.includes('\r\n') ? next.replace(/\r?\n/g, '\r\n') : next;
+  if (output !== html) {
+    await writeFile(path.join(root, file), output, 'utf8');
     updated++;
     report.push(file);
   }

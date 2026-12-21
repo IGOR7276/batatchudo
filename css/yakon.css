@@ -1,0 +1,25 @@
+.yakon-hero { padding: 116px 0 46px; background: #153d30; color: #fff; }
+.yakon-grid { display: grid; grid-template-columns: 1.05fr 1fr; column-gap: clamp(32px, 5vw, 78px); row-gap: 22px; }
+.yakon-intro .pl-hero-back { margin-bottom: 16px; }
+.yakon-intro h1 { font-size: clamp(2.2rem,4.2vw,3.8rem); line-height: 1.07; letter-spacing: -.045em; }
+.yakon-intro p { margin: 14px 0 0; color: #e3efe7; line-height: 1.6; font-size: 1.06rem; }
+.yakon-photo { grid-area: 1 / 2 / 3; position: relative; border-radius: 26px; overflow: hidden; margin: 0; }
+.yakon-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.yakon-photo figcaption { position: absolute; bottom: 20px; left: 20px; padding: 8px 16px; border-radius: 20px; color: white; background: #76203b; font-size: .88rem; font-weight: 700; }
+.yakon-buy > p { margin: 16px 0; font-size: .89rem; line-height: 1.55; color: #d3e6dc; }
+.yakon-buy nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: .92rem; }
+.yakon-buy nav a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.yakon-buds { margin: 18px 0; }
+.yakon-buds img { width: 100%; height: auto; aspect-ratio: 1.75; object-fit: cover; object-position: center 62%; border-radius: 12px; }
+.yakon-buds figcaption { color: #485e52; font-size: .88rem; }
+#gallery, #varieties, #care { scroll-margin-top: 85px; }
+@media(max-width:800px) {
+  .yakon-hero { padding: 88px 0 28px; }
+  .yakon-grid { grid-template-columns: 1fr; gap: 14px; }
+  .yakon-intro .pl-hero-back { margin-bottom: 8px; }
+  .yakon-intro p { font-size: .94rem; line-height: 1.45; margin-top: 8px; }
+  .yakon-photo { grid-area: auto; height: clamp(135px, 42vw, 235px); border-radius: 16px; }
+  .yakon-photo img { object-position: center 38%; }
+  .yakon-photo figcaption { left: 10px; bottom: 10px; padding: 6px 12px; font-size: .78rem; }
+  .yakon-buy nav { gap: 14px; font-size: .85rem; }
+}
