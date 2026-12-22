@@ -1555,7 +1555,7 @@ body {
       line-height: 1.4;
     }
     .article-meta { color: #5f6f66; font-size: .88rem; }
-    .article-body { max-width: 760px; margin: 0 auto 64px; font-size: 1.02rem; line-height: 1.8; color: #333; }
+    .article-body { max-width: 760px; margin: 36px auto 64px; font-size: 1.02rem; line-height: 1.8; color: #333; }
     .article-body h2 { font-size: 1.5rem; font-weight: 700; color: #1a3c2e; margin: 36px 0 14px; }
     .article-body h3 { font-size: 1.2rem; font-weight: 700; color: #1a3c2e; margin: 28px 0 12px; }
     .article-body p { margin-bottom: 16px; }
@@ -1632,7 +1632,9 @@ body {
     .article-cta .btn-primary { background: #fff; color: #1a3c2e; box-shadow: none; }
     .article-cta .btn-primary:hover { background: #eef7f0; }
     .article-cta .btn-outline { border-color: rgba(255,255,255,.55); color: #fff; }
+    .article-bottom-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 32px 0 0; }
     @media (max-width: 768px) {
+      .article-body { margin: 28px auto 56px; }
       .article-hero { padding: 92px 0 32px; }
       .article-hero .back-link { margin-bottom: 14px; padding: 6px 11px; font-size: .78rem; }
       .article-hero h1 { font-size: clamp(1.75rem, 7.5vw, 2.15rem); line-height: 1.16; letter-spacing: -.02em; }
