@@ -93,36 +93,19 @@
     .rt-pill.active { background: #2d6a4f; border-color: #2d6a4f; color: #fff; }
     .rt-result-count { font-size: .82rem; color: #999; white-space: nowrap; margin-left: auto; }
 
-    .rt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 20px; padding: 28px 0 60px; }
+    .rt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(286px,1fr)); gap: 18px; padding: 28px 0 60px; }
     .rt-card {
-      background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,.06);
-      transition: all .4s cubic-bezier(.4,0,.2,1); text-decoration: none; color: inherit; display: flex; flex-direction: column;
-      border: 1px solid rgba(0,0,0,.04); position: relative;
-      opacity: 0; transform: translateY(16px); animation: rtFadeUp .45s ease forwards;
+      background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 16px rgba(24,56,42,.07);
+      transition: box-shadow .2s ease, border-color .2s ease; color: inherit; display: flex; flex-direction: column;
+      border: 1px solid #e4ebe5; position: relative; text-decoration: none; cursor: pointer;
     }
-    @keyframes rtFadeUp { to { opacity: 1; transform: translateY(0); } }
-    .rt-card:nth-child(1) { animation-delay: 0ms; }
-    .rt-card:nth-child(2) { animation-delay: 40ms; }
-    .rt-card:nth-child(3) { animation-delay: 80ms; }
-    .rt-card:nth-child(4) { animation-delay: 120ms; }
-    .rt-card:nth-child(5) { animation-delay: 160ms; }
-    .rt-card:nth-child(6) { animation-delay: 200ms; }
-    .rt-card:nth-child(7) { animation-delay: 240ms; }
-    .rt-card:nth-child(8) { animation-delay: 280ms; }
-    .rt-card:nth-child(9) { animation-delay: 320ms; }
-    .rt-card:nth-child(10) { animation-delay: 360ms; }
-    .rt-card:nth-child(11) { animation-delay: 400ms; }
-    .rt-card:nth-child(12) { animation-delay: 440ms; }
-    .rt-card:nth-child(13) { animation-delay: 480ms; }
-    .rt-card:nth-child(14) { animation-delay: 520ms; }
-    .rt-card:nth-child(15) { animation-delay: 560ms; }
-    .rt-card:nth-child(16) { animation-delay: 600ms; }
-    .rt-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,.1); }
-    .rt-card-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #d8f3dc; display: block; transition: transform .5s; }
-    .rt-card:hover .rt-card-img { transform: scale(1.05); }
+    .rt-card:hover { box-shadow: 0 9px 24px rgba(24,56,42,.12); border-color: #b9d3c0; }
+    .rt-card:focus-visible { outline: 3px solid #31835d; outline-offset: 3px; }
+    .rt-card-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #edf2ed; display: block; transition: transform .35s ease; }
+    .rt-card:hover .rt-card-img { transform: scale(1.03); }
     .rt-card-badge {
-      position: absolute; top: 12px; left: 12px; z-index: 2;
-      padding: 4px 12px; border-radius: 999px; font-size: .7rem; font-weight: 700; text-transform: uppercase;
+      position: absolute; top: 10px; left: 10px; z-index: 2;
+      padding: 4px 10px; border-radius: 7px; font-size: .7rem; font-weight: 700;
     }
     .rt-card-badge.popular { background: #fee2e2; color: #991b1b; }
     .rt-card-badge.new { background: #dbeafe; color: #1e40af; }
@@ -131,15 +114,18 @@
       width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg,#d8f3dc,#b7e4c7);
       display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #2d6a4f;
     }
-    .rt-card-body { padding: 16px 20px 16px; flex: 1; display: flex; flex-direction: column; }
-    .rt-card-name { font-size: 1.05rem; font-weight: 700; color: #1a3c2e; margin-bottom: 6px; }
-    .rt-card-desc { font-size: .85rem; color: #666; line-height: 1.6; flex: 1; margin-bottom: 10px; }
-    .rt-card-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .rt-card-meta-item { font-size: .78rem; color: #777; display: flex; align-items: center; gap: 4px; }
-    .rt-card-meta-item strong { color: #1a3c2e; font-weight: 600; }
-    .rt-card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .rt-card-body { padding: 16px 18px 15px; flex: 1; display: flex; flex-direction: column; }
+    .rt-card-name { font-size: 1.06rem; line-height: 1.3; font-weight: 700; color: #18382a; margin-bottom: 6px; }
+    .rt-card-desc {
+      font-size: .86rem; color: #53665a; line-height: 1.55; margin-bottom: 13px;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .rt-card-meta { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 7px; margin-top: auto; margin-bottom: 11px; }
+    .rt-card-meta-item { font-size: .78rem; line-height: 1.35; color: #41574a; display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border-radius: 7px; background: #f0f5f0; }
+    .rt-card-meta-item strong { color: #193c2d; font-weight: 650; }
+    .rt-card-tags { display: flex; flex-wrap: wrap; gap: 6px; min-height: 24px; }
     .rt-card-tag {
-      display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .68rem; font-weight: 600;
+      display: inline-block; padding: 4px 9px; border-radius: 6px; font-size: .69rem; font-weight: 600;
     }
     .rt-card-tag.easy { background: #d1fae5; color: #065f46; }
     .rt-card-tag.south { background: #fef3c7; color: #92400e; }
@@ -147,18 +133,6 @@
     .rt-card-tag.winter { background: #e0f2fe; color: #075985; }
     .rt-card-tag.edible { background: #fce7f3; color: #9d174d; }
 
-    .rt-card-actions {
-      display: flex; gap: 8px; align-items: center;
-      padding: 12px 20px; border-top: 1px solid #f0f0f0; background: #fafcfa;
-    }
-    .rt-card-action {
-      font-size: .82rem; font-weight: 600; text-decoration: none;
-      padding: 6px 14px; border-radius: 999px; transition: all .2s;
-    }
-    .rt-card-action-detail {
-      color: #2d6a4f; background: transparent; border: 2px solid #d8f3dc;
-    }
-    .rt-card-action-detail:hover { border-color: #52b788; background: rgba(82,183,136,.08); }
     .rt-card.hidden { display: none; }
 
     .rt-empty {
@@ -200,18 +174,16 @@
       .rt-toolbar { position: static; }
       .rt-pills { flex-wrap: wrap; padding-bottom: 4px; }
       .rt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 18px 0 48px; }
-      .rt-card { border-radius: 16px; }
+      .rt-card { border-radius: 9px; }
       .rt-card-img, .rt-card-fallback { aspect-ratio: 3/2; }
       .rt-card-badge { top: 8px; left: 8px; padding: 3px 9px; font-size: .58rem; }
-      .rt-card-body { padding: 10px 10px 10px; }
-      .rt-card-name { font-size: .9rem; margin-bottom: 4px; }
-      .rt-card-desc { font-size: .74rem; line-height: 1.5; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-      .rt-card-meta { gap: 6px; margin-bottom: 8px; }
-      .rt-card-meta-item { font-size: .66rem; }
-      .rt-card-tags { gap: 4px; margin-bottom: 8px; }
-      .rt-card-tag { font-size: .58rem; padding: 2px 8px; }
-      .rt-card-actions { padding: 8px 10px; gap: 6px; }
-      .rt-card-action { font-size: .68rem; padding: 5px 10px; }
+      .rt-card-body { padding: 10px 10px 11px; }
+      .rt-card-name { font-size: .91rem; margin-bottom: 5px; }
+      .rt-card-desc { font-size: .76rem; line-height: 1.48; margin-bottom: 9px; -webkit-line-clamp: 4; }
+      .rt-card-meta { gap: 5px; margin-bottom: 8px; }
+      .rt-card-meta-item { font-size: .67rem; padding: 5px 6px; }
+      .rt-card-tags { gap: 4px; min-height: 20px; }
+      .rt-card-tag { font-size: .6rem; padding: 3px 6px; }
       .rt-cta-features { flex-direction: column; align-items: center; }
     }
 
@@ -219,7 +191,7 @@
       .rt-grid { gap: 8px; }
       .rt-card-name { font-size: .82rem; }
       .rt-card-desc { font-size: .68rem; }
-      .rt-card-meta-item { font-size: .6rem; }
+      .rt-card-meta-item { font-size: .58rem; padding: 4px 5px; }
     }
   </style>
 <script type="application/ld+json">
@@ -412,7 +384,6 @@
 const tagLabels = { easy:'🌱 Для новичков', south:'☀ Южные регионы', greenhouse:'🏠 Для теплицы', winter:'❄ Условно зимует', edible:'🍴 Съедобное' };
 const tagClasses = { easy:'easy', south:'south', greenhouse:'greenhouse', winter:'winter', edible:'edible' };
 const badgeLabels = { popular:'🔥 Популярное', new:'⭐ Новинка', recommend:'🏆 Рекомендуем' };
-const diffLabels = { 1:'🟢 Легко', 2:'🟡 Средне', 3:'🔴 Сложно' };
 
 let plants = [];
 
@@ -430,28 +401,24 @@ function renderPlants(list) {
   container.innerHTML = list.map(p => {
     const imgPath = getImg(p);
     const badgeHtml = p.badge && badgeLabels[p.badge] ? `<div class="rt-card-badge ${escapeAttr(tagClasses[p.badge] || p.badge)}">${escapeHTML(badgeLabels[p.badge])}</div>` : '';
-    const tagsHtml = p.tags.filter(t => tagLabels[t]).map(t => `<span class="rt-card-tag ${escapeAttr(tagClasses[t] || '')}">${escapeHTML(tagLabels[t])}</span>`).join('');
+    const tagsHtml = p.tags.filter(t => tagLabels[t] && t !== 'easy').map(t => `<span class="rt-card-tag ${escapeAttr(tagClasses[t] || '')}">${escapeHTML(tagLabels[t])}</span>`).join('');
     const pageUrl = p.page ? safeSlugLocal(p.slug) + '.html' : '';
     const imgHtml = imgPath
       ? `<img class="rt-card-img" ${cardImgAttrs(p.img)} alt="${escapeAttr(p.name)}" width="400" height="300" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=rt-card-fallback>${escapeHTML(p.name.charAt(0))}</div>'">`
       : `<div class="rt-card-fallback">${escapeHTML(p.name.charAt(0))}</div>`;
-    return `<div class="rt-card">
+    return `<a class="rt-card" href="${escapeAttr(pageUrl || '#')}"${pageUrl ? '' : ` role="button" onclick="openRtModal('${escapeAttr(safeSlugLocal(p.slug))}'); return false;"`}>
       ${badgeHtml}
       ${imgHtml}
       <div class="rt-card-body">
         <div class="rt-card-name">${escapeHTML(p.name)}</div>
         <div class="rt-card-desc">${escapeHTML(p.desc)}</div>
         <div class="rt-card-meta">
-          <span class="rt-card-meta-item"><strong>Сложность:</strong> ${escapeHTML(diffLabels[p.diff] || '—')}</span>
-          ${p.height !== '—' ? `<span class="rt-card-meta-item"><strong>Высота:</strong> ${escapeHTML(p.height)}</span>` : ''}
-          ${p.term !== '—' ? `<span class="rt-card-meta-item"><strong>Срок:</strong> ${escapeHTML(p.term)}</span>` : ''}
+          ${p.height !== '—' ? `<span class="rt-card-meta-item"><strong>Высота</strong> ${escapeHTML(p.height)}</span>` : ''}
+          ${p.term !== '—' ? `<span class="rt-card-meta-item"><strong>До урожая</strong> ${escapeHTML(p.term)}</span>` : ''}
         </div>
         <div class="rt-card-tags">${tagsHtml}</div>
       </div>
-      <div class="rt-card-actions">
-        <a href="${escapeAttr(pageUrl)}" class="rt-card-action rt-card-action-detail" ${pageUrl ? '' : `onclick="openRtModal('${escapeAttr(safeSlugLocal(p.slug))}'); return false;"`}>Подробнее →</a>
-      </div>
-    </div>`;
+    </a>`;
   }).join('');
   const count = document.getElementById('rtCount');
   if (count) count.textContent = list.length + ' растений';
