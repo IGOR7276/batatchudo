@@ -32,6 +32,10 @@ for (const file of await walk(root)) {
       if (!categories.some((c) => c && c['@type'] === 'CategoryCode')) {
         errors.push(`${relative}: Product has no Google product category (CategoryCode)`);
       }
+      if (!node.offers && !node.review && !node.aggregateRating) {
+        errors.push(`${relative}: Product has no offers, review or aggregateRating`);
+        continue;
+      }
       if (!node.offers) continue;
       const offers = Array.isArray(node.offers) ? node.offers : [node.offers];
       for (const offer of offers) {

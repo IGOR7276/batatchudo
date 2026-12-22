@@ -4,7 +4,8 @@
  * returns, Google product category).
  *
  * - price/availability come from price.html (via data/catalog.json)
- * - an "offers" block without a price is removed (Google flags it otherwise)
+ * - offers are removed when there is no price, and a Product without offers,
+ *   review or aggregateRating is removed entirely (Google flags it otherwise)
  *
  * Run: node tools/sync-prices.mjs
  */
@@ -54,7 +55,7 @@ const SHIPPING_DETAILS = {
   },
 };
 
-const scriptRe = /(<script[^>]+type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi;
+const scriptRe = /(\r?\n[ \t]*)?(<script[^>]+type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi;
 
 const files = (await readdir(root)).filter((f) => f.endsWith('.html'));
 let updated = 0;
@@ -68,7 +69,7 @@ for (const file of files) {
   let html = await readFile(path.join(root, file), 'utf8');
 
   const withShop = updateShop(html, slug, rows, season);
-  const next = withShop.replace(scriptRe, (full, open, body, close) => {
+  const next = withShop.replace(scriptRe, (full, lead = '', open, body, close) => {
     let data;
     try { data = JSON.parse(body); } catch { return full; }
     if (data['@type'] !== 'Product') return full;
@@ -86,9 +87,11 @@ for (const file of files) {
       }
       if (data.offers.price == null || data.offers.price === '') delete data.offers;
     }
+    // Product rich results need at least one of offers, review or aggregateRating.
+    if (!data.offers && !data.review && !data.aggregateRating) return '';
     if (JSON.stringify(data) === before) return full;
     const json = JSON.stringify(data, null, 2);
-    return open + '\n' + (exotic ? json.replace(/^/gm, '  ') : json) + '\n  ' + close;
+    return lead + open + '\n' + (exotic ? json.replace(/^/gm, '  ') : json) + '\n  ' + close;
   });
 
   const output = html.includes('\r\n') ? next.replace(/\r?\n/g, '\r\n') : next;
